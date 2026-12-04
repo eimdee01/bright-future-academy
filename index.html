@@ -20,10 +20,11 @@ nav a{color:#fff;text-decoration:none;font-size:13px;margin-left:10px}
 .pill{background:#eff6ff;padding:12px;border-radius:12px;text-align:center} .pill b{display:block;color:#1E40AF}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:8px 0;background:#fff}
 button{width:100%;padding:13px;border:0;border-radius:12px;background:#1E40AF;color:#fff;font-weight:700;margin-top:10px;cursor:pointer}
-button.gold{background:#F59E0B;color:#000} button.small{width:auto;padding:6px 10px;font-size:12px;margin:2px} button.red{background:#e11d48} button.grey{background:#64748b}
+button.gold{background:#F59E0B;color:#000} button.small{width:auto;padding:6px 10px;font-size:12px;margin:2px} button.red{background:#e11d48} button.grey{background:#64748b} button.green{background:#166534}
 .hidden{display:none} .dash{padding:8px;max-width:650px;margin:0 auto}
 table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid #e2e8f0;padding:8px;text-align:left} th{background:#1E40AF;color:#fff}
-.badge{background:#dcfce7;color:#166534;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-paid{background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-unpaid{background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;padding:0 16px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px} .tabs button{width:auto;white-space:nowrap;margin:0;background:#e2e8f0;color:#000} .tabs button.active{background:#1E40AF;color:#fff}
 </style>
@@ -34,22 +35,22 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid
 <header><b>Bright Future <span>Academy</span></b><nav><a href="#about">About</a><a href="#admission">Admission</a><a href="#" onclick="showLogin()">Login</a></nav></header>
 <div class="hero"><h1>Nurturing Tomorrow's Leaders</h1><p>Nursery, Primary & Secondary School - Katsina, Katsina State</p>
 <a class="btn btn-gold" href="#admission">Apply Now</a><a class="btn btn-white" href="#" onclick="showLogin()">Check Result</a>
-<div class="stats"><div class="stat"><b id="statStu">850+</b>Students</div><div class="stat"><b id="statTea">45</b>Teachers</div><div class="stat"><b>25</b>Years</div></div></div>
+<div class="stats"><div class="stat"><b>850+</b>Students</div><div class="stat"><b>45</b>Teachers</div><div class="stat"><b>25</b>Years</div></div></div>
 <div class="card" id="about"><h2>About Us</h2><p>Bright Future Academy is a leading school in Katsina providing quality education from Creche to SS3. Our mission is to raise disciplined, intelligent and God-fearing leaders.</p><p><b>Mission:</b> Excellence in learning and character.<br><b>Vision:</b> To be the best school in Northern Nigeria.</p></div>
 <div class="card"><h2>Academics</h2><div class="grid"><div class="pill"><b>Nursery</b>Creche - Nursery 3</div><div class="pill"><b>Primary</b>Primary 1-6</div><div class="pill"><b>Junior Sec</b>JSS1-3</div><div class="pill"><b>Senior Sec</b>SS1-3</div></div></div>
 <div class="card" id="admission"><h2>Admission Form</h2><input id="aName" placeholder="Student Name"><input id="aParent" placeholder="Parent Name"><input id="aPhone" placeholder="Parent Phone"><select id="aClass"><option>Creche</option><option>Nursery 1</option><option>Nursery 2</option><option>Primary 1</option><option>Primary 5</option><option>JSS1</option><option>JSS2</option><option>SS1</option><option>SS3</option></select><button class="gold" onclick="apply()">Submit Application</button><p id="applyMsg" style="color:green;font-weight:700"></p></div>
-<div class="card"><h2>Contact</h2><p>📍 Katsina, Katsina State<br>📞 +234 800 000 0000<br>✉️ info@brightfutureacademy.com</p><button onclick="showLogin()">Login to Portal →</button></div>
+<div class="card"><h2>Contact</h2><p>Katsina, Katsina State<br>Phone: +234 800 000 0000<br>Email: info@brightfutureacademy.com</p><button onclick="showLogin()">Login to Portal</button></div>
 </div>
 
 <div id="loginPage" class="hidden dash">
-<div class="card"><h2>🔐 Login to Portal</h2><p style="font-size:13px;color:#64748b">Demo Accounts - Tap to fill:</p>
+<div class="card"><h2>Login to Portal</h2><p style="font-size:13px;color:#64748b">Demo Accounts - Tap to fill:</p>
 <button style="background:#e2e8f0;color:#000" onclick="fill('admin@bfa.com','admin123')">Admin: admin@bfa.com</button>
 <button style="background:#e2e8f0;color:#000" onclick="fill('principal@bfa.com','principal123')">Principal: principal@bfa.com</button>
 <button style="background:#e2e8f0;color:#000" onclick="fill('teacher@bfa.com','teacher123')">Teacher: teacher@bfa.com</button>
 <button style="background:#e2e8f0;color:#000" onclick="fill('student@bfa.com','student123')">Student: student@bfa.com</button>
 <input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
 <select id="role"><option>Admin</option><option>Principal / Director</option><option>Teacher / Form Master</option><option>Student / Parent</option></select>
-<button onclick="login()">Login</button><button style="background:#64748b" onclick="showPublic()">← Back to Website</button></div>
+<button onclick="login()">Login</button><button style="background:#64748b" onclick="showPublic()">Back to Website</button></div>
 </div>
 
 <div id="dashboard" class="hidden">
@@ -59,17 +60,16 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid
 </div>
 
 <script>
-// DATA - saved in browser so Admin adds stay after refresh
 let defaultStudents=[
-{name:"Muhammad Ahmad",cls:"JSS2A",gender:"Male",parent:"Alhaji Ahmad Musa",phone:"0803 111 2233"},
-{name:"Fatima Yusuf",cls:"JSS2A",gender:"Female",parent:"Hajiya Halima Yusuf",phone:"0806 444 5566"},
-{name:"Yusuf Abdullahi",cls:"JSS2A",gender:"Male",parent:"Malam Abdullahi",phone:"0813 777 8899"},
-{name:"Aisha Bello",cls:"JSS2A",gender:"Female",parent:"Mrs. Bello",phone:"0903 222 3344"},
-{name:"Ibrahim Sani",cls:"JSS2A",gender:"Male",parent:"Alhaji Sani",phone:"0805 666 7777"},
-{name:"Abdulrahman Musa",cls:"SS1A",gender:"Male",parent:"Alhaji Musa",phone:"0803 999 1111"},
-{name:"Hauwa Ibrahim",cls:"SS1A",gender:"Female",parent:"Malam Ibrahim",phone:"0806 111 2222"},
-{name:"Abubakar Sani",cls:"Primary 5A",gender:"Male",parent:"Malam Sani",phone:"0805 222 3333"},
-{name:"Khadija Bello",cls:"Primary 5A",gender:"Female",parent:"Mrs. Bello",phone:"0813 888 9999"},
+{name:"Muhammad Ahmad",cls:"JSS2A",gender:"Male",parent:"Alhaji Ahmad Musa",phone:"0803 111 2233",fees:"PAID",receipt:"BFA/2026/001"},
+{name:"Fatima Yusuf",cls:"JSS2A",gender:"Female",parent:"Hajiya Halima Yusuf",phone:"0806 444 5566",fees:"NOT PAID",receipt:""},
+{name:"Yusuf Abdullahi",cls:"JSS2A",gender:"Male",parent:"Malam Abdullahi",phone:"0813 777 8899",fees:"PAID",receipt:"BFA/2026/002"},
+{name:"Aisha Bello",cls:"JSS2A",gender:"Female",parent:"Mrs. Bello",phone:"0903 222 3344",fees:"NOT PAID",receipt:""},
+{name:"Ibrahim Sani",cls:"JSS2A",gender:"Male",parent:"Alhaji Sani",phone:"0805 666 7777",fees:"PAID",receipt:"BFA/2026/003"},
+{name:"Abdulrahman Musa",cls:"SS1A",gender:"Male",parent:"Alhaji Musa",phone:"0803 999 1111",fees:"NOT PAID",receipt:""},
+{name:"Hauwa Ibrahim",cls:"SS1A",gender:"Female",parent:"Malam Ibrahim",phone:"0806 111 2222",fees:"PAID",receipt:"BFA/2026/004"},
+{name:"Abubakar Sani",cls:"Primary 5A",gender:"Male",parent:"Malam Sani",phone:"0805 222 3333",fees:"PAID",receipt:"BFA/2026/005"},
+{name:"Khadija Bello",cls:"Primary 5A",gender:"Female",parent:"Mrs. Bello",phone:"0813 888 9999",fees:"NOT PAID",receipt:""},
 ];
 let defaultTeachers=[
 {name:"Malam Musa Abdullahi",cls:"JSS2A",subj:"Maths, Further Maths",phone:"0803 123 4567"},
@@ -90,7 +90,7 @@ let currentRole='Admin'; let currentTab='overview';
 function showLogin(){document.getElementById('public').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');document.getElementById('dashboard').classList.add('hidden');}
 function showPublic(){document.getElementById('public').classList.remove('hidden');document.getElementById('loginPage').classList.add('hidden');document.getElementById('dashboard').classList.add('hidden');}
 function fill(e,p){document.getElementById('email').value=e;document.getElementById('pass').value=p;}
-function apply(){let n=document.getElementById('aName').value;if(!n){alert('Enter student name');return;}document.getElementById('applyMsg').textContent='Application received for '+n+' ✅ We will call you soon.';}
+function apply(){let n=document.getElementById('aName').value;if(!n){alert('Enter student name');return;}document.getElementById('applyMsg').textContent='Application received for '+n+'. We will call you soon.';}
 function login(){
 currentRole=document.getElementById('role').value;currentTab='overview';
 document.getElementById('loginPage').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');
@@ -98,43 +98,54 @@ document.getElementById('dashTitle').textContent=currentRole+' Dashboard';
 renderTabs();render();
 }
 function renderTabs(){
-let t=['overview','students','teachers','results'];
-if(currentRole==='Student / Parent') t=['overview','results'];
+let t=['overview','students','teachers','results','fees'];
+if(currentRole==='Student / Parent') t=['overview','results','fees'];
+if(currentRole==='Teacher / Form Master') t=['overview','students','results','fees'];
 let html=t.map(x=>`<button class="${currentTab===x?'active':''}" onclick="switchTab('${x}')">${x.toUpperCase()}</button>`).join('');
 document.getElementById('tabs').innerHTML=html;
 }
 function switchTab(t){currentTab=t;renderTabs();render();}
+function feeBadge(s){return s==='PAID'?'<span class="badge-paid">PAID</span>':'<span class="badge-unpaid">NOT PAID</span>';}
 function render(){
 let html='';
 if(currentTab==='overview'){
-html+=`<div class="grid"><div class="card"><b style="font-size:24px">${students.length} + 841</b><br>Students (Demo Total 850)</div><div class="card"><b style="font-size:24px">${teachers.length} + 40</b><br>Teachers (Demo Total 45)</div><div class="card"><b style="font-size:24px">24</b><br>Classes</div><div class="card"><b style="font-size:24px">₦2.4M</b><br>Fees Collected</div></div>`;
+let paid=students.filter(s=>s.fees==='PAID').length;let unpaid=students.length-paid;
+html+=`<div class="grid"><div class="card"><b style="font-size:24px">${students.length} + 841</b><br>Students</div><div class="card"><b style="font-size:24px">${teachers.length} + 40</b><br>Teachers</div><div class="card"><b style="font-size:24px">${paid}</b><br>Fees Paid</div><div class="card"><b style="font-size:24px">${unpaid}</b><br>Fees Not Paid</div></div>`;
 if(currentRole==='Teacher / Form Master') html+=`<div class="card"><h2>My Class: JSS2A</h2><p>Form Master: Malam Musa Abdullahi<br>Subjects: Maths, Further Maths</p></div>`;
-if(currentRole==='Student / Parent') html+=`<div class="card"><h2>Muhammad Ahmad</h2><p>Class: JSS2A | Parent: Alhaji Ahmad Musa<br>Fees: <span class="badge">PAID ✅</span></p><button class="gold" onclick="window.print()">🖨️ Print Result</button></div>`;
-html+=`<div class="card"><h2>📢 Announcement</h2><p>Mid-term break starts Friday. All students should collect their report cards from Form Masters.</p><p style="font-size:12px;color:#64748b">- Principal, Bright Future Academy</p></div>`;
+if(currentRole==='Student / Parent') html+=`<div class="card"><h2>Muhammad Ahmad</h2><p>Class: JSS2A | Parent: Alhaji Ahmad Musa<br>Fees Status: ${feeBadge('PAID')}<br>Receipt No: BFA/2026/001</p><button class="gold" onclick="window.print()">Print Result</button></div>`;
+html+=`<div class="card"><h2>Announcement</h2><p>Mid-term break starts Friday. All students should collect their report cards from Form Masters.</p><p style="font-size:12px;color:#64748b">- Principal, Bright Future Academy</p></div>`;
 }
 if(currentTab==='students'){
 let canEdit=(currentRole==='Admin'||currentRole==='Principal / Director');
 html+=`<div class="card"><h2>Search Students</h2><input id="searchStu" placeholder="Type name e.g Fatima..." oninput="renderStudentsList()"><select id="filterCls" onchange="renderStudentsList()"><option value="">All Classes</option><option>JSS2A</option><option>SS1A</option><option>Primary 5A</option><option>JSS1B</option><option>SS2B</option><option>SS3A</option></select><div id="stuList"></div></div>`;
-if(canEdit) html+=`<div class="card"><h2>➕ Add New Student</h2><input id="nName" placeholder="Student Full Name"><select id="nGender"><option>Male</option><option>Female</option></select><select id="nCls"><option>JSS2A</option><option>SS1A</option><option>Primary 5A</option><option>JSS1B</option><option>SS2B</option><option>SS3A</option><option>Nursery 2</option></select><input id="nParent" placeholder="Parent Name"><input id="nPhone" placeholder="Parent Phone"><button class="gold" onclick="addStudent()">Add Student</button></div>`;
+if(canEdit) html+=`<div class="card"><h2>Add New Student</h2><input id="nName" placeholder="Student Full Name"><select id="nGender"><option>Male</option><option>Female</option></select><select id="nCls"><option>JSS2A</option><option>SS1A</option><option>Primary 5A</option><option>JSS1B</option><option>SS2B</option><option>SS3A</option><option>Nursery 2</option></select><input id="nParent" placeholder="Parent Name"><input id="nPhone" placeholder="Parent Phone"><select id="nFees"><option>NOT PAID</option><option>PAID</option></select><input id="nReceipt" placeholder="Receipt No (if PAID) e.g BFA/2026/010"><button class="gold" onclick="addStudent()">Add Student</button></div>`;
 }
 if(currentTab==='teachers'){
 let canEdit=(currentRole==='Admin'||currentRole==='Principal / Director');
 html+=`<div class="card"><h2>Search Teachers</h2><input id="searchTea" placeholder="Type name e.g Musa..." oninput="renderTeachersList()"><div id="teaList"></div></div>`;
-if(canEdit) html+=`<div class="card"><h2>➕ Add New Teacher</h2><input id="tName" placeholder="Teacher Full Name"><select id="tCls"><option>JSS2A</option><option>SS1A</option><option>Primary 5A</option><option>JSS1B</option><option>SS2B</option><option>SS3A</option><option>Nursery 2</option></select><input id="tSubj" placeholder="Assigned Subjects e.g Maths, English"><input id="tPhone" placeholder="Phone"><button class="gold" onclick="addTeacher()">Add Teacher</button></div>`;
+if(canEdit) html+=`<div class="card"><h2>Add New Teacher</h2><input id="tName" placeholder="Teacher Full Name"><select id="tCls"><option>JSS2A</option><option>SS1A</option><option>Primary 5A</option><option>JSS1B</option><option>SS2B</option><option>SS3A</option><option>Nursery 2</option></select><input id="tSubj" placeholder="Assigned Subjects e.g Maths, English"><input id="tPhone" placeholder="Phone"><button class="gold" onclick="addTeacher()">Add Teacher</button></div>`;
 }
 if(currentTab==='results'){
 html+=`<div class="card"><h2>Results</h2><table><tr><th>Student</th><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr>${results.map(r=>`<tr><td>${r.student}</td><td>${r.subj}</td><td>${r.ca}</td><td>${r.exam}</td><td>${r.total}</td><td>${r.grade}</td></tr>`).join('')}</table></div>`;
-if(currentRole==='Teacher / Form Master'||currentRole==='Admin') html+=`<div class="card"><h2>⬆️ Upload Result</h2><select id="rStudent">${students.map(s=>`<option>${s.name}</option>`).join('')}</select><select id="rSubj"><option>Maths</option><option>English</option><option>Hausa</option><option>Basic Science</option><option>Physics</option><option>Biology</option></select><input id="rCA" type="number" placeholder="CA Score 0-40"><input id="rExam" type="number" placeholder="Exam Score 0-60"><button onclick="addResult()">Save Result</button><p id="rMsg" style="color:green"></p></div>`;
+if(currentRole==='Teacher / Form Master'||currentRole==='Admin') html+=`<div class="card"><h2>Upload Result</h2><select id="rStudent">${students.map(s=>`<option>${s.name}</option>`).join('')}</select><select id="rSubj"><option>Maths</option><option>English</option><option>Hausa</option><option>Basic Science</option><option>Physics</option><option>Biology</option></select><input id="rCA" type="number" placeholder="CA Score 0-40"><input id="rExam" type="number" placeholder="Exam Score 0-60"><button onclick="addResult()">Save Result</button></div>`;
+}
+if(currentTab==='fees'){
+if(currentRole==='Student / Parent'){
+html+=`<div class="card"><h2>Fees Status - Muhammad Ahmad</h2><p>Class: JSS2A<br>Term: 1st Term<br>Status: ${feeBadge('PAID')}<br>Receipt No: BFA/2026/001</p><p style="font-size:13px;color:#64748b">If you have paid and status is NOT PAID, please visit the Bursar office with your receipt.</p></div>`;
+} else {
+html+=`<div class="card"><h2>Fees List</h2><input id="searchFee" placeholder="Search student..." oninput="renderFeesList()"><div id="feeList"></div></div>`;
+}
 }
 document.getElementById('dashContent').innerHTML=html;
 if(currentTab==='students') renderStudentsList();
 if(currentTab==='teachers') renderTeachersList();
+if(currentTab==='fees'&&currentRole!=='Student / Parent') renderFeesList();
 }
 function renderStudentsList(){
 let q=(document.getElementById('searchStu')?.value||'').toLowerCase();let f=document.getElementById('filterCls')?.value||'';
-let list=students.filter(s=>s.name.toLowerCase().includes(q)&&( !f||s.cls===f));
+let list=students.filter(s=>s.name.toLowerCase().includes(q)&&(!f||s.cls===f));
 let canEdit=(currentRole==='Admin'||currentRole==='Principal / Director');
-document.getElementById('stuList').innerHTML=`<p style="font-size:13px">Showing ${list.length} students</p><table><tr><th>Name</th><th>Class</th><th>Parent</th>${canEdit?'<th>Action</th>':''}</tr>${list.map((s,i)=>{let idx=students.indexOf(s);return `<tr><td>${s.name}<br><small>${s.gender}</small></td><td>${s.cls}</td><td>${s.parent}<br><small>${s.phone}</small></td>${canEdit?`<td><button class="small red" onclick="delStudent(${idx})">Delete</button></td>`:''}</tr>`}).join('')}</table>`;
+document.getElementById('stuList').innerHTML=`<p style="font-size:13px">Showing ${list.length} students</p><table><tr><th>Name</th><th>Class</th><th>Parent</th><th>Fees</th>${canEdit?'<th>Action</th>':''}</tr>${list.map(s=>{let idx=students.indexOf(s);return `<tr><td>${s.name}<br><small>${s.gender}</small></td><td>${s.cls}</td><td>${s.parent}<br><small>${s.phone}</small></td><td>${feeBadge(s.fees)}</td>${canEdit?`<td><button class="small red" onclick="delStudent(${idx})">Delete</button></td>`:''}</tr>`}).join('')}</table>`;
 }
 function renderTeachersList(){
 let q=(document.getElementById('searchTea')?.value||'').toLowerCase();
@@ -142,18 +153,29 @@ let list=teachers.filter(t=>t.name.toLowerCase().includes(q));
 let canEdit=(currentRole==='Admin'||currentRole==='Principal / Director');
 document.getElementById('teaList').innerHTML=`<p style="font-size:13px">Showing ${list.length} teachers</p><table><tr><th>Name</th><th>Class</th><th>Subjects</th>${canEdit?'<th>Action</th>':''}</tr>${list.map(t=>{let idx=teachers.indexOf(t);return `<tr><td>${t.name}<br><small>${t.phone}</small></td><td>${t.cls}</td><td>${t.subj}</td>${canEdit?`<td><button class="small red" onclick="delTeacher(${idx})">Delete</button></td>`:''}</tr>`}).join('')}</table>`;
 }
+function renderFeesList(){
+let q=(document.getElementById('searchFee')?.value||'').toLowerCase();
+let list=students.filter(s=>s.name.toLowerCase().includes(q));
+let canEdit=(currentRole==='Admin'||currentRole==='Principal / Director');
+document.getElementById('feeList').innerHTML=`<table><tr><th>Student</th><th>Class</th><th>Status</th><th>Receipt</th>${canEdit?'<th>Action</th>':''}</tr>${list.map(s=>{let idx=students.indexOf(s);return `<tr><td>${s.name}</td><td>${s.cls}</td><td>${feeBadge(s.fees)}</td><td>${s.receipt||'-'}</td>${canEdit?`<td>${s.fees==='PAID'?`<button class="small grey" onclick="toggleFees(${idx})">Mark NOT PAID</button>`:`<button class="small green" onclick="toggleFees(${idx})">Mark PAID</button>`}</td>`:''}</tr>`}).join('')}</table>`;
+}
+function toggleFees(i){
+if(students[i].fees==='PAID'){students[i].fees='NOT PAID';students[i].receipt='';}
+else{let r=prompt('Enter Receipt No for '+students[i].name,'BFA/2026/');if(r===null)return;students[i].fees='PAID';students[i].receipt=r;}
+save();render();
+}
 function addStudent(){
 let n=document.getElementById('nName').value.trim();if(!n){alert('Enter name');return;}
-students.unshift({name:n,cls:document.getElementById('nCls').value,gender:document.getElementById('nGender').value,parent:document.getElementById('nParent').value,phone:document.getElementById('nPhone').value});save();render();alert(n+' added ✅');}
+students.unshift({name:n,cls:document.getElementById('nCls').value,gender:document.getElementById('nGender').value,parent:document.getElementById('nParent').value,phone:document.getElementById('nPhone').value,fees:document.getElementById('nFees').value,receipt:document.getElementById('nReceipt').value});save();render();alert(n+' added');}
 function addTeacher(){
 let n=document.getElementById('tName').value.trim();if(!n){alert('Enter name');return;}
-teachers.unshift({name:n,cls:document.getElementById('tCls').value,subj:document.getElementById('tSubj').value,phone:document.getElementById('tPhone').value});save();render();alert(n+' added ✅');}
+teachers.unshift({name:n,cls:document.getElementById('tCls').value,subj:document.getElementById('tSubj').value,phone:document.getElementById('tPhone').value});save();render();alert(n+' added');}
 function delStudent(i){if(!confirm('Delete '+students[i].name+'?'))return;students.splice(i,1);save();render();}
 function delTeacher(i){if(!confirm('Delete '+teachers[i].name+'?'))return;teachers.splice(i,1);save();render();}
 function addResult(){
 let st=document.getElementById('rStudent').value;let su=document.getElementById('rSubj').value;let ca=parseInt(document.getElementById('rCA').value||0);let ex=parseInt(document.getElementById('rExam').value||0);let tot=ca+ex;let gr=tot>=70?'A':tot>=60?'B':tot>=50?'C':tot>=40?'D':'F';
-results.push({student:st,subj:su,ca:ca,exam:ex,total:tot,grade:gr,term:'1st Term'});save();render();alert('Saved: '+st+' '+su+' = '+tot+' ('+gr+') ✅');}
+results.push({student:st,subj:su,ca:ca,exam:ex,total:tot,grade:gr,term:'1st Term'});save();render();alert('Saved: '+st+' '+su+' = '+tot+' ('+gr+')');}
 function logout(){document.getElementById('dashboard').classList.add('hidden');showPublic();}
 </script>
 </body>
-  </html>
+</html>
