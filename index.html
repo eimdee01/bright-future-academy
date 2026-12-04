@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Future Academy - Katsina</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#1e293b}
+header{background:#1E40AF;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:18px} header span{color:#F59E0B}
+nav a{color:#fff;text-decoration:none;font-size:13px;margin-left:10px}
+.hero{background:linear-gradient(135deg,#1E40AF,#1e3a8a);color:#fff;padding:40px 16px;text-align:center}
+.hero h1{font-size:32px;margin:0;line-height:1.2} .hero p{color:#dbeafe}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;margin:6px}
+.btn-gold{background:#F59E0B;color:#000} .btn-white{background:#fff;color:#1E40AF}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.15);padding:12px;border-radius:12px;min-width:90px} .stat b{font-size:22px;display:block}
+.card{background:#fff;margin:16px;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card h2{color:#1E40AF;margin:0 0 8px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{background:#eff6ff;padding:12px;border-radius:12px;text-align:center} .pill b{display:block;color:#1E40AF}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:8px 0;background:#fff}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#1E40AF;color:#fff;font-weight:700;margin-top:10px;cursor:pointer}
+button.gold{background:#F59E0B;color:#000}
+.hidden{display:none} .dash{padding:16px;max-width:600px;margin:0 auto}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid #e2e8f0;padding:8px;text-align:left} th{background:#1E40AF;color:#fff}
+.badge{background:#dcfce7;color:#166534;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<div id="public">
+<header><b>Bright Future <span>Academy</span></b><nav><a href="#about">About</a><a href="#admission">Admission</a><a href="#" onclick="showLogin()">Login</a></nav></header>
+<div class="hero"><h1>Nurturing Tomorrow's Leaders</h1><p>Nursery, Primary & Secondary School - Katsina, Katsina State</p>
+<a class="btn btn-gold" href="#admission">Apply Now</a><a class="btn btn-white" href="#" onclick="showLogin()">Check Result</a>
+<div class="stats"><div class="stat"><b>850+</b>Students</div><div class="stat"><b>45</b>Teachers</div><div class="stat"><b>25</b>Years</div></div></div>
+
+<div class="card" id="about"><h2>About Us</h2><p>Bright Future Academy is a leading school in Katsina providing quality education from Creche to SS3. Our mission is to raise disciplined, intelligent and God-fearing leaders.</p><p><b>Mission:</b> Excellence in learning and character.<br><b>Vision:</b> To be the best school in Northern Nigeria.</p></div>
+
+<div class="card"><h2>Academics</h2><div class="grid"><div class="pill"><b>Nursery</b>Creche - Nursery 3<br>Phonics, Rhymes</div><div class="pill"><b>Primary</b>Primary 1-6<br>Maths, English, Science</div><div class="pill"><b>Junior Sec</b>JSS1-3<br>Basic Science, Hausa</div><div class="pill"><b>Senior Sec</b>SS1-3<br>Physics, Biology, Economics</div></div></div>
+
+<div class="card" id="admission"><h2>Admission Form</h2><input id="aName" placeholder="Student Name"><input id="aParent" placeholder="Parent Name"><input id="aPhone" placeholder="Parent Phone"><select id="aClass"><option>Creche</option><option>Nursery 1</option><option>Nursery 2</option><option>Primary 1</option><option>Primary 5</option><option>JSS1</option><option>JSS2</option><option>SS1</option><option>SS3</option></select><button class="gold" onclick="apply()">Submit Application</button><p id="applyMsg" style="color:green;font-weight:700"></p></div>
+
+<div class="card"><h2>Contact</h2><p>📍 Katsina, Katsina State<br>📞 +234 800 000 0000<br>✉️ info@brightfutureacademy.com</p><button onclick="showLogin()">Login to Portal →</button></div>
+</div>
+
+<div id="loginPage" class="hidden dash">
+<div class="card"><h2>🔐 Login to Portal</h2><p style="font-size:13px;color:#64748b">Demo Accounts - Tap to fill:</p>
+<button style="background:#e2e8f0;color:#000" onclick="fill('admin@bfa.com','admin123')">Admin: admin@bfa.com</button>
+<button style="background:#e2e8f0;color:#000" onclick="fill('principal@bfa.com','principal123')">Principal: principal@bfa.com</button>
+<button style="background:#e2e8f0;color:#000" onclick="fill('teacher@bfa.com','teacher123')">Teacher: teacher@bfa.com</button>
+<button style="background:#e2e8f0;color:#000" onclick="fill('student@bfa.com','student123')">Student: student@bfa.com</button>
+<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<select id="role"><option>Admin</option><option>Principal / Director</option><option>Teacher / Form Master</option><option>Student / Parent</option></select>
+<button onclick="login()">Login</button><button style="background:#64748b" onclick="showPublic()">← Back to Website</button></div>
+</div>
+
+<div id="dashboard" class="hidden dash">
+<div class="top"><h2 id="dashTitle">Dashboard</h2><button style="width:auto;padding:8px 14px;background:#64748b" onclick="logout()">Logout</button></div>
+<div id="dashContent"></div>
+</div>
+
+<script>
+let students=[
+{name:"Muhammad Ahmad",cls:"JSS2A",gender:"Male",parent:"Alhaji Ahmad Musa",phone:"0803 111 2233"},
+{name:"Fatima Yusuf",cls:"JSS2A",gender:"Female",parent:"Hajiya Halima Yusuf",phone:"0806 444 5566"},
+{name:"Yusuf Abdullahi",cls:"JSS2A",gender:"Male",parent:"Malam Abdullahi",phone:"0813 777 8899"},
+{name:"Aisha Bello",cls:"JSS2A",gender:"Female",parent:"Mrs. Bello",phone:"0903 222 3344"},
+{name:"Ibrahim Sani",cls:"JSS2A",gender:"Male",parent:"Alhaji Sani",phone:"0805 666 7777"},
+{name:"Abdulrahman Musa",cls:"SS1A",gender:"Male",parent:"Alhaji Musa",phone:"0803 999 1111"},
+{name:"Hauwa Ibrahim",cls:"SS1A",gender:"Female",parent:"Malam Ibrahim",phone:"0806 111 2222"},
+{name:"Abubakar Sani",cls:"Primary 5A",gender:"Male",parent:"Malam Sani",phone:"0805 222 3333"},
+{name:"Khadija Bello",cls:"Primary 5A",gender:"Female",parent:"Mrs. Bello",phone:"0813 888 9999"},
+];
+let teachers=[
+{name:"Malam Musa Abdullahi",cls:"JSS2A",subj:"Maths, Further Maths",phone:"0803 123 4567"},
+{name:"Hajiya Fatima Ibrahim",cls:"SS1A",subj:"English, Literature",phone:"0806 234 5678"},
+{name:"Mr. Yusuf Bello",cls:"SS2B",subj:"Physics, Chemistry",phone:"0803 987 6543"},
+{name:"Mrs. Aisha Sani",cls:"Primary 5A",subj:"All Subjects",phone:"0813 456 7890"},
+{name:"Malam Aminu Katsina",cls:"JSS1B",subj:"Islamic Studies, Hausa",phone:"0805 111 2222"},
+];
+let results=[
+{student:"Muhammad Ahmad",subj:"Maths",ca:32,exam:48,total:80,grade:"A",term:"1st Term"},
+{student:"Muhammad Ahmad",subj:"English",ca:30,exam:45,total:75,grade:"A",term:"1st Term"},
+{student:"Muhammad Ahmad",subj:"Hausa",ca:35,exam:52,total:87,grade:"A",term:"1st Term"},
+];
+function showLogin(){document.getElementById('public').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');document.getElementById('dashboard').classList.add('hidden');}
+function showPublic(){document.getElementById('public').classList.remove('hidden');document.getElementById('loginPage').classList.add('hidden');document.getElementById('dashboard').classList.add('hidden');}
+function fill(e,p){document.getElementById('email').value=e;document.getElementById('pass').value=p;}
+function apply(){let n=document.getElementById('aName').value;if(!n){alert('Enter student name');return;}document.getElementById('applyMsg').textContent='Application received for '+n+' ✅ We will call you soon.';}
+function login(){
+let role=document.getElementById('role').value;
+document.getElementById('loginPage').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');
+document.getElementById('dashTitle').textContent=role+' Dashboard';
+let html='';
+if(role==='Admin' || role==='Principal / Director'){
+html+='<div class="grid"><div class="card"><b>850</b><br>Students</div><div class="card"><b>45</b><br>Teachers</div><div class="card"><b>24</b><br>Classes</div><div class="card"><b>₦2.4M</b><br>Fees Collected</div></div>';
+}
+if(role==='Teacher / Form Master'){
+html+='<div class="card"><h2>My Class: JSS2A</h2><p>My Subjects: Maths, Further Maths</p><p>Form Master: Malam Musa Abdullahi</p></div>';
+}
+if(role==='Student / Parent'){
+html+='<div class="card"><h2>Muhammad Ahmad</h2><p>Class: JSS2A | Parent: Alhaji Ahmad Musa</p><p>Fees: <span class="badge">PAID ✅</span></p><button class="gold" onclick="window.print()">🖨️ Print Result</button></div>';
+html+='<div class="card"><h2>My Results - 1st Term</h2><table><tr><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr>'+results.map(r=>`<tr><td>${r.subj}</td><td>${r.ca}</td><td>${r.exam}</td><td>${r.total}</td><td>${r.grade}</td></tr>`).join('')+'</table></div>';
+}
+html+='<div class="card"><h2>All Students ('+students.length+')</h2><table><tr><th>Name</th><th>Class</th><th>Parent</th></tr>'+students.map(s=>`<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.parent}</td></tr>`).join('')+'</table></div>';
+html+='<div class="card"><h2>All Teachers</h2><table><tr><th>Name</th><th>Class</th><th>Subjects</th></tr>'+teachers.map(t=>`<tr><td>${t.name}</td><td>${t.cls}</td><td>${t.subj}</td></tr>`).join('')+'</table></div>';
+if(role==='Teacher / Form Master'){
+html+='<div class="card"><h2>Upload Result</h2><select id="rStudent">'+students.map(s=>`<option>${s.name}</option>`).join('')+'</select><select id="rSubj"><option>Maths</option><option>English</option><option>Hausa</option><option>Basic Science</option></select><input id="rCA" type="number" placeholder="CA Score 0-40"><input id="rExam" type="number" placeholder="Exam Score 0-60"><button onclick="addResult()">Save Result</button><p id="rMsg" style="color:green"></p></div>';
+}
+document.getElementById('dashContent').innerHTML=html;
+}
+function addResult(){
+let st=document.getElementById('rStudent').value;let su=document.getElementById('rSubj').value;let ca=parseInt(document.getElementById('rCA').value||0);let ex=parseInt(document.getElementById('rExam').value||0);let tot=ca+ex;let gr=tot>=70?'A':tot>=60?'B':tot>=50?'C':tot>=40?'D':'F';
+results.push({student:st,subj:su,ca:ca,exam:ex,total:tot,grade:gr,term:'1st Term'});document.getElementById('rMsg').textContent='Saved: '+st+' '+su+' = '+tot+' ('+gr+') ✅';}
+function logout(){document.getElementById('dashboard').classList.add('hidden');showPublic();}
+</script>
+</body>
+                                                                                                                                                                                                                                                                                                 </html>
